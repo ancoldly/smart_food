@@ -23,7 +23,7 @@ class ShipperHomeScreen extends StatefulWidget {
 
 class _ShipperHomeScreenState extends State<ShipperHomeScreen> {
   final MapController _mapController = MapController();
-  final String hereApiKey = "51ru5JzC0eFeBprRpVdOz7lFuvwhoXhWVZhquWaA5ME";
+  final String hereApiKey = const String.fromEnvironment("HERE_API_KEY");
   LatLng currentCenter = const LatLng(16.047079, 108.206230);
   double currentZoom = 16.0;
   List<LatLng> _routePoints = [];

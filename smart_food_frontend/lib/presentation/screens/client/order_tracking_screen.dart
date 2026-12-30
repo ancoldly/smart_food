@@ -16,7 +16,7 @@ class OrderTrackingScreen extends StatefulWidget {
 }
 
 class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
-  static const _hereApiKey = "51ru5JzC0eFeBprRpVdOz7lFuvwhoXhWVZhquWaA5ME";
+  static const _hereApiKey = String.fromEnvironment("HERE_API_KEY");
   final MapController _mapController = MapController();
   List<LatLng> _routePoints = [];
   bool _routeLoading = false;

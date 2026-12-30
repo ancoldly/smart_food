@@ -53,12 +53,17 @@ The committed `venv` folder is specific to Windows, so create your own environme
 cd smart_food_backend/smart_food_django
 python3 -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install "Django==5.2.7" "djangorestframework==3.16.1" \
-  "djangorestframework_simplejwt==5.5.1" "django-cors-headers==4.9.0" \
-  "psycopg2-binary==2.9.11" "pillow==12.0.0"
+pip install -r requirements.txt
+cp .env.example .env
 ```
 
-Create a PostgreSQL database named `smart_food` and set its credentials in `smart_food_django/settings.py`. Then run:
+Create a PostgreSQL database named `smart_food`. In `.env`, set `DB_PASSWORD` and a `DJANGO_SECRET_KEY`, which you can generate with:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(50))"
+```
+
+Then run:
 
 ```bash
 python manage.py migrate
@@ -78,19 +83,21 @@ python manage.py train_recommendations
 
 ### Mobile app
 
-Set your HERE key in these files under `smart_food_frontend/lib/presentation/screens/`:
-
-- `client/order_tracking_screen.dart`
-- `client/select_location_screen.dart`
-- `shipper/shipper_home_screen.dart`
-
-Then, from the repository root:
+From the repository root, create the environment file:
 
 ```bash
 cd smart_food_frontend
-flutter pub get
-flutter run
+cp .env.example .env
 ```
+
+Set `HERE_API_KEY` in `.env`, then run:
+
+```bash
+flutter pub get
+flutter run --dart-define-from-file=.env
+```
+
+If your Flutter version does not accept a `.env` file there, use `--dart-define=HERE_API_KEY=your_key` instead. Pass the same option to `flutter build`.
 
 The app calls `http://10.0.2.2:8000`, which reaches your computer from an Android emulator. For a physical device or iOS, replace that address throughout `lib/`.
 
@@ -124,7 +131,7 @@ docs/               # Screenshots
 
 ## Before you deploy
 
-The settings are for local development. Move secrets to environment variables, set `DEBUG = False`, and restrict `ALLOWED_HOSTS` and CORS origins.
+The settings are for local development. Set `DEBUG = False`, and restrict `ALLOWED_HOSTS` and CORS origins.
 
 ## More screenshots
 

@@ -16,7 +16,7 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
   final MapController _mapController = MapController();
   final TextEditingController searchCtrl = TextEditingController();
 
-  final String hereApiKey = "51ru5JzC0eFeBprRpVdOz7lFuvwhoXhWVZhquWaA5ME";
+  final String hereApiKey = const String.fromEnvironment("HERE_API_KEY");
   LatLng currentCenter = const LatLng(16.047079, 108.206230);
 
   List<dynamic> searchResults = [];
